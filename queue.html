@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>Series Queue</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101722;color:#eff4fa;font:15px/1.5 system-ui;padding:26px;max-width:850px;margin:auto}
+header,nav,label{display:flex;align-items:center;gap:10px}header{justify-content:space-between}h1{font-size:26px;margin:0}small,b{color:#72e4cd}p,output{color:#b5c5d7}input,button,select{color:inherit;background:#213044;border:1px solid #38506a;border-radius:8px;padding:10px;font:inherit}button{cursor:pointer;font-weight:600}button:hover{border-color:#72e4cd}button:disabled{opacity:.45;cursor:default}#start{background:#72e4cd;color:#071e23}#show,#folder,progress{width:100%;margin:6px 0 16px}progress,input{accent-color:#57dac0}progress{height:8px}nav{flex-wrap:wrap}#status{display:block;margin-top:18px}label{padding:13px 4px;border-top:1px solid #2c394a}label span{flex:1;overflow-wrap:anywhere}label output{font-size:13px;max-width:40%;text-align:right}input[type=checkbox]{width:17px;height:17px}#count{margin-left:auto}
+[hidden]{display:none}select{margin:0 0 12px 10px}label small{min-width:58px}</style>
+<header><h1>Series Queue</h1><small>LOCAL • 0.3</small></header>
+<p>Open a series list in the original tab. Keep both windows open while the queue visits each selected episode.</p>
+<small>SELECTED SERIES</small><input id="show" aria-label="Selected series" placeholder="Detect from page"><div id="summary" style="margin-bottom:14px;color:#72e4cd"></div>
+<small>DOWNLOADS / SERIES FOLDER</small>
+<input id="folder" maxlength="70" placeholder="Series name" aria-label="Series folder">
+<small>EPISODE VERSION</small><select id="version" aria-label="Episode version"><option value="">All versions</option><option>Sub</option><option>Dub</option><option>Unclear</option></select>
+<nav><button id="scan">Rescan</button><button id="all">Select all</button><button id="first">First only</button><button id="none">Clear</button><b id="count"></b></nav>
+<output id="status" role="status">Reading the series page…</output>
+<progress id="bar" max="1" value="0"></progress>
+<nav><button id="start" disabled>Download selected</button><button id="stop" disabled>Stop after current</button></nav>
+<p>Only save videos you have permission to download. Existing files with matching names get a new copy.</p>
+<section id="list"></section><script src="queue.js"></script>

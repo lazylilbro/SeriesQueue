@@ -1,0 +1,7 @@
+{
+ "manifest_version":3,"name":"Series Queue","version":"0.3.0",
+ "description":"Review a series and save accessible video files one episode at a time.",
+ "action":{"default_title":"Open Series Queue"},
+ "background":{"service_worker":"open.js"},
+ "permissions":["activeTab","scripting","downloads"]
+}
